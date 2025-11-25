@@ -10,6 +10,7 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
+import java.beans.Transient;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -18,14 +19,49 @@ import java.util.logging.Level;
 // import io.github.bonigarcia.wdm.WebDriverManager;
 import demo.wrappers.Wrappers;
 
-public class TestCases {
+public class TestCases{
     ChromeDriver driver;
-
+    Wrappers wrapper = new Wrappers();
     /*
      * TODO: Write your tests here with testng @Test annotation. 
      * Follow `testCase01` `testCase02`... format or what is provided in instructions
      */
 
+    @Test
+    public void testCase01() throws InterruptedException {
+        System.out.println("Start Test Case: testCase01");
+        wrapper.openFlipkart(driver);
+        System.out.println("Opening the Flipkart Page........");
+        Thread.sleep(3000);
+        System.out.println("wait 1"); 
+        wrapper.searchProduct(driver, "Washing Machine");
+        wrapper.sortResultsPopularity(driver);
+        System.out.println("End Test Case: testCase01");
+    }
+
+    @Test
+    public void testCase02() throws InterruptedException {
+        System.out.println("Start Test Case: testCase02");
+        wrapper.openFlipkart(driver);
+        System.out.println("Opening the Flipkart Page........");
+        System.out.println("waits 2"); 
+        Thread.sleep(3000);
+        wrapper.searchProduct(driver, "iPhone");
+        wrapper.productTitlesandDiscounts(driver);
+        System.out.println("End Test Case: testCase02");
+    }
+
+    @Test
+    public void testCase03() throws InterruptedException {
+        System.out.println("Start Test Case: testCase03");
+        wrapper.openFlipkart(driver);
+        System.out.println("Opening the Flipkart Page........");
+        wrapper.searchProduct(driver, "Coffee Mug");
+        wrapper.highestReviewProducts(driver);
+        System.out.println("wait 3"); 
+        Thread.sleep(3000);
+        System.out.println("End Test Case: testCase03");
+    }
      
     /*
      * Do not change the provided methods unless necessary, they will help in automation and assessment
